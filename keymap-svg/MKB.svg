@@ -263,7 +263,7 @@ svg.physical-layout { font-family: ui-monospace, SFMono-Regular, Consolas, monos
 </g>
 <g class="key keypos-57 " transform="translate(685.2 220) rotate(0 -655.2 -156)">
 <rect x="0" y="0" width="52" height="52" rx="6" ry="6"/>
-<text class="tap" x="26" y="26">A</text>
+<text class="tap" x="26" y="26">B</text>
 </g>
 </g>
 <g class="layer layer-Layer1" transform="translate(0 383)">
