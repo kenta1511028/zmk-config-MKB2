@@ -13,6 +13,32 @@
 #define SCROLL 4
 #define BT 5
 
+// OS設定を日本語キーボードのまま使用するための変換定義
+
+#define JP_DQUOTE       AT                // "
+#define JP_AMPERSAND    CARET             // &
+#define JP_QUOTE        AMPERSAND         // '
+#define JP_EQUAL        UNDER             // =
+#define JP_CARET        EQUAL             // ^
+#define JP_YEN          0x89              // ¥
+#define JP_PLUS         COLON             // +
+#define JP_TILDE        PLUS              // ~
+#define JP_PIPE         LS(0x89)          // |
+#define JP_AT           LEFT_BRACKET      // @
+#define JP_COLON        SINGLE_QUOTE      // :
+#define JP_ASTERISK     DOUBLE_QUOTES     // *
+#define JP_BACKQUOTE    LEFT_BRACE        // `
+#define JP_UNDERSCORE   LS(0x87)          // _
+#define JP_LBRACKET     RIGHT_BRACKET     // [
+#define JP_RBRACKET     BACKSLASH         // ]
+#define JP_LPAREN       ASTERISK          // (
+#define JP_RPAREN       LEFT_PARENTHESIS  // )
+#define JP_LBRACE       RIGHT_BRACE       // {
+#define JP_RBRACE       PIPE              // }
+#define JP_KANA         LANGUAGE_1        // かな
+#define JP_EISU         LANGUAGE_2        // 英数
+#define JP_HANZEN       GRAVE             // 半角/全角
+
 &mt {
     flavor = "balanced";
     tapping-term-ms = <280>;
@@ -21,46 +47,102 @@
 };
 
 / {
+    behaviors {
+        mo_minus: mo_minus {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MO_MINUS";
+            bindings = <&kp MINUS>, <&kp EQUAL>;
+
+            #binding-cells = <0>;
+            mods = <(MOD_LSFT)>;
+        };
+
+        mo_caret: mo_caret {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MO_CARET";
+            bindings = <&kp CARET>, <&kp TILDE>;
+
+            #binding-cells = <0>;
+            mods = <(MOD_LSFT)>;
+        };
+
+        mo_at: mo_at {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MO_AT";
+            bindings = <&kp AT>, <&kp GRAVE>;
+
+            #binding-cells = <0>;
+            mods = <(MOD_LSFT)>;
+        };
+
+        mo_colon: mo_colon {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MO_COLON";
+            bindings = <&kp COLON>, <&kp ASTERISK>;
+
+            #binding-cells = <0>;
+            mods = <(MOD_LSFT)>;
+        };
+
+        mo_semicolon: mo_semicolon {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MO_SEMICOLON";
+            bindings = <&kp SEMICOLON>, <&kp PLUS>;
+
+            #binding-cells = <0>;
+            mods = <(MOD_LSFT)>;
+        };
+
+        mo_backslash: mo_backslash {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MO_BACKSLASH";
+            bindings = <&kp BACKSLASH>, <&kp UNDERSCORE>;
+
+            #binding-cells = <0>;
+            mods = <(MOD_LSFT)>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
         default_layer {
             label = "Def";
             bindings = <
-&kp TAB       &kp Q     &kp W      &kp E     &kp R          &kp T               &kp Y           &kp U          &kp I      &kp O      &kp P      &kp BKSP
-&lt BT ESC    &kp A     &kp S      &kp D     &kp F          &kp G               &kp H           &kp J          &kp K      &kp L      &kp SEMI   &lt MOUSE SQT
-&kp LSHFT     &kp Z     &kp X      &kp C     &kp V          &kp B               &kp N           &kp M          &kp COMMA  &kp DOT    &kp UP     &kp FSLH
-&mt LCTL ESC  &kp LGUI  &kp LALT             &lt NUM SPACE  &lt FUNC SPACE      &lt FUNC SPACE  &lt NUM SPACE             &kp LEFT   &kp DOWN   &kp RIGHT
-&kp LEFT      &kp UP    &kp SPACE  &kp DOWN  &kp RIGHT                                          &kp HOME       &kp PG_UP  &kp ENTER  &kp PG_DN  &kp END
-                                   &kp A                                                                       &kp B
+&kp LA(GRAVE)  &kp Q     &kp W      &kp E     &kp R          &kp T               &kp Y           &kp U          &kp I      &kp O      &kp P      &kp BACKSPACE
+&kp TAB        &kp A     &kp S      &kp D     &kp F          &kp G               &kp H           &kp J          &kp K      &kp L      &kp SEMI   &kp ENTER
+&kp LSHFT      &kp Z     &kp X      &kp C     &kp V          &kp B               &kp N           &kp M          &kp COMMA  &kp DOT    &kp UP     &kp RIGHT_SHIFT
+&kp LCTRL      &kp LGUI  &kp LALT             &lt NUM SPACE  &lt FUNC SPACE      &lt FUNC SPACE  &lt NUM SPACE             &kp LEFT   &kp DOWN   &kp RIGHT
+&mkp MB1       &mkp MB3  &kp SPACE  &mkp MB1  &mkp MB2                                           &kp HOME       &kp PG_UP  &kp ENTER  &kp PG_DN  &kp END
+                                    &kp A                                                                       &kp A
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
         };
 
-        function_layer {
-            label = "Fnc";
+        Layer1 {
+            label = "L1";
             bindings = <
-&kp GRAVE  &kp PG_UP  &kp UP     &kp PG_DN  &kp HOME   &trans         &kp F1     &kp F2     &kp F3     &kp F4     &kp F5     &trans
-&tog_ls    &kp LEFT   &kp DOWN   &kp RIGHT  &kp END    &trans         &kp F6     &kp F7     &kp F8     &kp F9     &kp F10    &trans
-&trans     &kp BKSP   &kp DEL    &trans     &trans     &trans         &kp F11    &kp F12    &trans     &trans     &trans     &trans
-&trans     &trans     &kp LALT              &kp ENTER  &kp ENTER      &kp ENTER  &kp ENTER             &trans     &trans     &trans
-&kp LEFT   &kp UP     &kp SPACE  &kp DOWN   &kp RIGHT                            &kp HOME   &kp PG_UP  &kp ENTER  &kp PG_DN  &kp END
-                                 &kp A                                                      &kp B
+&trans    &kp NUMBER_1     &kp NUMBER_2       &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5      &kp NUMBER_6   &kp NUMBER_7      &kp NUMBER_8          &kp NUMBER_9           &kp NUMBER_0  &trans
+&trans    &kp EXCLAMATION  &kp DOUBLE_QUOTES  &kp POUND     &kp DOLLAR    &kp PERCENT       &kp AMPERSAND  &kp SINGLE_QUOTE  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &trans        &trans
+&trans    &kp F1           &kp F2             &kp F3        &kp F4        &kp F5            &kp F6         &kp F7            &kp F8                &kp F9                 &kp F10       &trans
+&trans    &trans           &trans                           &trans        &trans            &trans         &trans                                  &trans                 &trans        &trans
+&mkp MB4  &kp UP           &kp SPACE          &kp DOWN      &mkp MB5                                       &kp HOME          &kp PG_UP             &kp ENTER              &kp PG_DN     &kp END
+                                              &kp A                                                                          &kp B
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
         };
 
-        num_layer {
-            label = "Num";
+        Layer2 {
+            label = "L2";
             bindings = <
-&kp CAPS         &kp N1         &kp N2     &kp N3    &kp N4     &kp N5         &kp N6     &kp N7     &kp N8     &kp N9     &kp N0     &trans
-&trans           &trans         &trans     &trans    &trans     &trans         &kp MINUS  &kp EQUAL  &kp LBKT   &kp RBKT   &kp BSLH   &trans
-&mt LSHFT SPACE  &kp BACKSPACE  &kp DEL    &trans    &trans     &trans         &trans     &kp FSLH   &kp SEMI   &kp SQT    &trans     &trans
-&trans           &kp ENTER      &kp ENTER            &kp ENTER  &kp ENTER      &kp ENTER  &kp ENTER             &trans     &trans     &trans
-&kp LEFT         &kp UP         &kp SPACE  &kp DOWN  &kp RIGHT                            &kp HOME   &kp PG_UP  &kp ENTER  &kp PG_DN  &kp END
-                                           &kp A                                                     &kp B
+&trans           &trans  &trans     &trans    &trans       &trans      &trans  &trans    &mo_minus      &mo_caret  &kp NON_US_BACKSLASH  &trans
+&trans           &trans  &trans     &trans    &trans       &trans      &trans  &trans    &trans         &mo_at     &kp LEFT_BRACKET      &trans
+&trans           &trans  &trans     &trans    &trans       &trans      &trans  &trans    &mo_semicolon  &mo_colon  &kp RIGHT_BRACKET     &trans
+&trans           &trans  &trans               &trans       &trans      &trans  &trans                   &kp SLASH  &mo_backslash         &trans
+&kp LC(LS(TAB))  &kp UP  &kp SPACE  &kp DOWN  &kp LC(TAB)                      &kp HOME  &kp PG_UP      &kp ENTER  &kp PG_DN             &kp END
+                                    &kp A                                                &kp B
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
