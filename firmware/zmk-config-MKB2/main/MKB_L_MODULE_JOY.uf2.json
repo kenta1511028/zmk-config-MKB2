@@ -1,11 +1,11 @@
 {
   "artifact": {
     "name": "MKB_L_MODULE_JOY.uf2",
-    "sha256": "fd40cca761e20007eaa41c2b7fd0a8326c245ef499c9d3a6de41c7ea70821562"
+    "sha256": "ee29c24195701f64a5b40dc7cf34f482286babbaef65f52f96d2cf1e4af4007f"
   },
   "generated": {
     ".config": "fb38430705746ad07a0e046040e25824abe9229a64c8c81b81a3f07f9f2dadac",
-    "zephyr.dts": "33307f7ee4ccaef2c2a1e0b198b667138b2c201a717bc288b8ccac59b1ea76e5"
+    "zephyr.dts": "e51290c7e5f95dd832fc527e5d6d7d3e08c0bd297c9b358ac557871a1d53c5f7"
   },
   "inputs": {
     "dependencies": {
@@ -323,7 +323,7 @@
       }
     },
     "source": {
-      "commit": "b79098cd7c3bbf50ec4d0fbedab7b4491ee65661",
+      "commit": "bba28066bd0e6ef66882fe6acfb01ee1270d411f",
       "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "dirty": false,
       "untracked": {}
@@ -335,7 +335,7 @@
       "untracked": {}
     }
   },
-  "run_id": "52802089773",
+  "run_id": "52805865873",
   "schema": 1,
   "target": {
     "artifact-name": "MKB_L_MODULE_JOY",

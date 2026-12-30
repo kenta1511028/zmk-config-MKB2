@@ -5,7 +5,7 @@
   },
   "generated": {
     ".config": "f9434e07e5a618cacc88e50dd9d9862577c57822e2d13d220ebe4b6ad05a6457",
-    "zephyr.dts": "b8bfa149f944849a6199cb8fba3920ad50a42bcb124e860682f2cc0f0de0e11a"
+    "zephyr.dts": "c72a8a638a18adb664d91a1e126b019c1647d979ec014850f6de833074aef64b"
   },
   "inputs": {
     "dependencies": {
@@ -323,7 +323,7 @@
       }
     },
     "source": {
-      "commit": "b79098cd7c3bbf50ec4d0fbedab7b4491ee65661",
+      "commit": "bba28066bd0e6ef66882fe6acfb01ee1270d411f",
       "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "dirty": false,
       "untracked": {}
@@ -335,7 +335,7 @@
       "untracked": {}
     }
   },
-  "run_id": "52802089773",
+  "run_id": "52805865873",
   "schema": 1,
   "target": {
     "artifact-name": "MKB_R_MODULE_TBv4",
